@@ -8,3 +8,6 @@
 
 ## cek database
 <img width="802" height="264" alt="Screenshot 2025-11-11 152946" src="https://github.com/user-attachments/assets/0692d263-8312-4652-b8e9-805ea702cc69" />
+
+
+# terimakasih
