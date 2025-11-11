@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UwUntu Cyber Console</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --neon-pink: #ff007c;
+        --neon-blue: #00fff0;
+        --text: #d0f0ff;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Share Tech Mono', monospace;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+      h1 {
+        color: var(--neon-pink);
+        text-shadow: 0 0 10px var(--neon-pink), 0 0 30px var(--neon-pink);
+        font-size: 2.3rem;
+        letter-spacing: 2px;
+        animation: flicker 2s infinite alternate;
+      }
+      @keyframes flicker {
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+        20%, 24%, 55% { opacity: 0.4; }
+      }
+      #console {
+        width: 80%;
+        max-width: 800px;
+        height: 350px;
+        border: 1px solid var(--neon-blue);
+        box-shadow: 0 0 15px var(--neon-blue);
+        padding: 10px;
+        overflow-y: auto;
+        background: rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(6px);
+        font-size: 1rem;
+      }
+      #input {
+        width: 80%;
+        max-width: 800px;
+        border: none;
+        outline: none;
+        background: transparent;
+        border-bottom: 2px solid var(--neon-pink);
+        color: var(--text);
+        font-size: 1rem;
+        padding: 10px;
+        margin-top: 10px;
+        caret-color: var(--neon-pink);
+        text-shadow: 0 0 5px var(--neon-blue);
+      }
+      #buttons {
+        margin-top: 15px;
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        background: transparent;
+        border: 1px solid var(--neon-blue);
+        color: var(--neon-blue);
+        font-family: 'Share Tech Mono', monospace;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        text-shadow: 0 0 5px var(--neon-blue);
+        box-shadow: 0 0 8px var(--neon-blue);
+      }
+      button:hover {
+        color: var(--neon-pink);
+        border-color: var(--neon-pink);
+        box-shadow: 0 0 12px var(--neon-pink);
+      }
+      #apiKeyBox {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid var(--neon-pink);
+        width: 80%;
+        max-width: 800px;
+        color: var(--neon-blue);
+        text-align: center;
+        box-shadow: 0 0 10px var(--neon-pink);
+      }
+      .scanlines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(0, 0, 0, 0.05) 1px,
+          transparent 2px
+        );
+        pointer-events: none;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>UwUntu Cyber Console</h1>
+    <div id="console"></div>
+    <input id="input" placeholder="> type a command..." autofocus />
+
+    <div id="buttons">
+      <button id="btnRandom">⚡ Generate Random API</button>
+      <button id="btnKey">🔑 Generate API Key</button>
+      <button id="btnCopy">📋 Copy Key</button>
+      <button id="btnClear">🧹 Clear Console</button>
+    </div>
+
+    <div id="apiKeyBox">No key generated yet.</div>
+
+    <div class="scanlines"></div>
+    <script src="ui.js"></script>
+  </body>
+</html>
